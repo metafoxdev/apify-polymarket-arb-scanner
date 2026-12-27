@@ -1,0 +1,35 @@
+{
+  "title": "Polymarket Arbitrage Scanner Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "maxEvents": {
+      "title": "Max Active Events to Scan",
+      "type": "integer",
+      "description": "Maximum number of top-volume active Polymarket events to analyze (1-100).",
+      "default": 25,
+      "minimum": 1,
+      "maximum": 100
+    },
+    "minVolume24hUsd": {
+      "title": "Minimum 24h Volume (USD)",
+      "type": "number",
+      "description": "Filter out markets with less than this 24-hour trading volume in USD.",
+      "default": 1000,
+      "minimum": 0
+    },
+    "onlyWithEdge": {
+      "title": "Only Show Arbitrage Edge Markets",
+      "type": "boolean",
+      "description": "If true, only return events where outcome probabilities deviate from 1.00 by at least minEdgeBps.",
+      "default": false
+    },
+    "minEdgeBps": {
+      "title": "Minimum Edge (bps)",
+      "type": "integer",
+      "description": "Minimum absolute deviation from 100% probability sum in basis points (100 bps = 1%).",
+      "default": 25,
+      "minimum": 0
+    }
+  }
+}
